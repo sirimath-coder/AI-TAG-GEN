@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIRIMATH TAG | AI TikTok Gen</title>
+    <style>
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-purple: #bc13fe;
+            --neon-red: #ff0050;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.15);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #050505;
+            color: white;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Initial Web Loading Screen */
+        #web-loader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 2px;
+            background: rgba(255,255,255,0.1);
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .loader-progress {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, var(--neon-cyan), var(--neon-purple));
+            animation: load 5s infinite ease-in-out;
+        }
+
+        @keyframes load {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Modern Background */
+        .bg-wrapper {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #121212 0%, #000 100%);
+        }
+
+        .blob {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(var(--neon-cyan), var(--neon-purple));
+            filter: blur(100px);
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: move 25s infinite alternate;
+        }
+
+        @keyframes move {
+            0% { transform: translate(-15%, -15%) rotate(0deg); }
+            100% { transform: translate(25%, 25%) rotate(360deg); }
+        }
+
+        /* TikTok Logo & Effect */
+        .logo-container {
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 8px rgba(0, 243, 255, 0.5));
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        .tiktok-icon {
+            width: 50px;
+            height: 50px;
+            fill: white;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px var(--neon-cyan)); }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 15px var(--neon-purple)); }
+        }
+
+        /* Glass Container */
+        .container {
+            width: 90%;
+            max-width: 450px;
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--border);
+            border-radius: 35px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideUp 0.8s forwards 2.2s; /* Shows after preloader */
+        }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin: 0;
+            background: linear-gradient(to right, #fff, var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .tagline {
+            color: #888;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        input {
+            width: 100%;
+            padding: 18px;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: var(--neon-cyan); box-shadow: 0 0 15px rgba(0, 243, 255, 0.2); }
+
+        .btn-gen {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple));
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.4s;
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+        .btn-gen:hover { transform: scale(1.02); filter: brightness(1.2); box-shadow: 0 0 20px rgba(188, 19, 254, 0.4); }
+
+        /* AI Generating Spinner */
+        #ai-loader {
+            display: none;
+            margin: 20px auto;
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255,255,255,0.05);
+            border-top: 3px solid var(--neon-cyan);
+            border-right: 3px solid var(--neon-purple);
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Results Area */
+        #results-container { display: none; margin-top: 30px; animation: fadeIn 0.5s; }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background: rgba(255,255,255,0.08);
+            padding: 8px 15px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            color: var(--neon-cyan);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .btn-copy {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .btn-copy.success { background: #00f294; color: #000; font-weight: bold; border-color: #00f294; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="web-loader">
+        <div class="logo-container">
+            <svg class="tiktok-icon" viewBox="0 0 448 512"><path d="M448 209.91a210.06 210.06 0 0 1-122.77-39.25V349.38A162.55 162.55 0 1 1 185 188.31V278.2a74.62 74.62 0 1 0 52.23 71.18V0l88 0a121.18 121.18 0 0 0 1.86 22.17h0A122.18 122.18 0 0 0 381 102.39a121.43 121.43 0 0 0 67 20.14z"/></svg>
+        </div>
+        <div class="loader-bar"><div class="loader-progress"></div></div>
+    </div>
+
+    <div class="bg-wrapper"><div class="blob"></div></div>
+
+    <div class="container">
+        <div class="logo-container">
+            <svg class="tiktok-icon" viewBox="0 0 448 512"><path d="M448 209.91a210.06 210.06 0 0 1-122.77-39.25V349.38A162.55 162.55 0 1 1 185 188.31V278.2a74.62 74.62 0 1 0 52.23 71.18V0l88 0a121.18 121.18 0 0 0 1.86 22.17h0A122.18 122.18 0 0 0 381 102.39a121.43 121.43 0 0 0 67 20.14z"/></svg>
+        </div>
+        
+        <h1>SIRIMATH TAG</h1>
+        <div class="tagline">AI Neural Engine v2.5</div>
+
+        <input type="text" id="topicInput" placeholder="Enter your video topic...">
+        
+        <button class="btn-gen" id="genBtn" onclick="runAI()">Generate AI Tags</button>
+
+        <div id="ai-loader"></div>
+
+        <div id="results-container">
+            <div class="tag-cloud" id="tagCloud"></div>
+            <button class="btn-copy" id="copyBtn" onclick="copyAll()">Copy All Tags</button>
+        </div>
+    </div>
+
+    <script>
+        // Web Page Loader Logic
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('web-loader');
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 800);
+            }, 2000);
+        });
+
+        function runAI() {
+            const input = document.getElementById('topicInput').value;
+            if(!input) {
+                alert("Please enter a topic first!");
+                return;
+            }
+
+            const aiLoader = document.getElementById('ai-loader');
+            const results = document.getElementById('results-container');
+            const genBtn = document.getElementById('genBtn');
+
+            genBtn.style.display = "none";
+            results.style.display = "none";
+            aiLoader.style.display = "block";
+
+            // Artificial AI Generation Delay
+            setTimeout(() => {
+                aiLoader.style.display = "none";
+                results.style.display = "block";
+                genBtn.style.display = "block";
+                generateTags(input);
+            }, 2000);
+        }
+
+        function generateTags(topic) {
+            const cloud = document.getElementById('tagCloud');
+            cloud.innerHTML = "";
+            
+            const aiGenerated = [
+                topic, 'fyp', 'viral', 'trending', 'foryou', 
+                topic+'tips', topic+'tok', 'sirimathtag', 
+                'growth', 'exploremore', 'contentcreator'
+            ];
+
+            aiGenerated.forEach((tag, i) => {
+                setTimeout(() => {
+                    const el = document.createElement('span');
+                    el.className = 'tag';
+                    el.innerText = '#' + tag.replace(/\s+/g, '').toLowerCase();
+                    cloud.appendChild(el);
+                }, i * 60);
+            });
+        }
+
+        function copyAll() {
+            const tags = document.querySelectorAll('.tag');
+            let text = "";
+            tags.forEach(t => text += t.innerText + " ");
+            
+            navigator.clipboard.writeText(text.trim()).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.innerText = "Copied to Clipboard!";
+                btn.classList.add('success');
+                
+                setTimeout(() => {
+                    btn.innerText = "Copy All Tags";
+                    btn.classList.remove('success');
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
